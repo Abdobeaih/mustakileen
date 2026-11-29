@@ -8,10 +8,7 @@ import LoadingSpinner from './components/LoadingSpinner'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 
-/**
- * Lazy-load every page that is NOT needed on initial render.
- * This reduces the initial JS bundle by ~80% (35+ components deferred).
- */
+// Lazy-load every page that is NOT needed on initial render
 const Pricing = lazy(() => import('./pages/Pricing'))
 const Signup = lazy(() => import('./pages/Signup'))
 const Login = lazy(() => import('./pages/Login'))

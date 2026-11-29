@@ -117,13 +117,13 @@ export default function Signup() {
   const handleNext = () => {
     if (!canGoNext()) return
     if (step === 0) setFieldErrors(getStep0Errors())
-    // Step 1: plan selection — free → submit, paid → validate insurance → payment
+    // Step 1: plan selection, free → submit, paid → validate insurance → payment
     if (step === 1) {
       if (!isPaidPlan) {
         handleSubmit()
         return
       }
-      // Comprehensive (elite) — both insurance selections required
+      // Comprehensive (elite), both insurance selections required
       if (isElite && (!form.medical_center_id || !form.bank_id)) {
         setError(lang === 'ar' ? 'يرجى اختيار مقدم التأمين الطبي والمالي' : 'Please select both medical and financial insurance providers')
         return
@@ -177,7 +177,7 @@ export default function Signup() {
         startResendCooldown()
         setTimeout(() => otpRefs.current[0]?.focus(), 100)
       } else {
-        // OTP sending failed but user is created — redirect anyway
+        // OTP sending failed but user is created, redirect anyway
         finishSignup()
       }
     } else setError(result.error)
@@ -327,9 +327,7 @@ export default function Signup() {
     )
   }
 
-  // ═══════════════════════════════════════════════════════════════
-  // COMPANY REGISTRATION FORM
-  // ═══════════════════════════════════════════════════════════════
+  // ═══════════════════════════════════════════════════════════════ // COMPANY
   if (role === USER_ROLES.COMPANY) {
     return (
       <>
@@ -502,9 +500,7 @@ export default function Signup() {
     )
   }
 
-  // ═══════════════════════════════════════════════════════════════
-  // USER REGISTRATION WIZARD
-  // ═══════════════════════════════════════════════════════════════
+  // ═══════════════════════════════════════════════════════════════ // USER REGISTRATION
   const stepIndicators = STEPS.map((key, i) => ({
     key,
     label: t('signup', key),
@@ -602,7 +598,7 @@ export default function Signup() {
                 </motion.div>
               ) : (
               <AnimatePresence mode="wait" custom={1}>
-                {/* Step 0 — Personal Info */}
+                {/* Step 0, Personal Info */}
                 {step === 0 && (
                   <motion.div key="step0" custom={1} variants={slideVariants} initial="enter" animate="center" exit="exit" className="space-y-4">
                     <div className="text-center mb-2">
@@ -687,7 +683,7 @@ export default function Signup() {
                   </motion.div>
                 )}
 
-                {/* Step 1 — Choose Plan + Insurance Selection (paid only) */}
+                {/* Step 1, Choose Plan + Insurance Selection (paid only) */}
                 {step === 1 && (
                   <motion.div key="step1" custom={1} variants={slideVariants} initial="enter" animate="center" exit="exit" className="space-y-4">
                     <p className="text-goldLight/60 text-sm text-center mb-2">{t('signup', 'planLabel')}</p>
@@ -720,7 +716,7 @@ export default function Signup() {
                       )
                     })}
 
-                    {/* Insurance selection — shown only for comprehensive (elite) plan */}
+                    {/* Insurance selection, shown only for comprehensive (elite) plan */}
                     {isElite && (
                       <div className="pt-4 border-t border-gold/20 space-y-5">
                         <p className="text-goldLight/60 text-sm text-center">
@@ -788,7 +784,7 @@ export default function Signup() {
                   </motion.div>
                 )}
 
-                {/* Step 2 — Payment Method */}
+                {/* Step 2, Payment Method */}
                 {step === 2 && (
                   <motion.div key="step3" custom={1} variants={slideVariants} initial="enter" animate="center" exit="exit" className="space-y-4">
                     {/* Plan summary */}

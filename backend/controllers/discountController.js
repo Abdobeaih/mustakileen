@@ -27,7 +27,7 @@ const createDiscount = async (req, res, next) => {
   } catch (error) { next(error) }
 }
 
-// Only an admin, or the company that owns the discount, may change or delete it.
+// Only an admin, or the company that owns the discount, may change or delete it
 const canManage = (req, discount) =>
   req.entityType === 'admin' || (req.entityType === 'company' && String(discount.company_id) === String(req.entityId))
 

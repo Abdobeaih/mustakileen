@@ -100,7 +100,7 @@ export default function DiscountDetail() {
               </div>
             )}
 
-            {/* Type-specific action — rendered by reusable component */}
+            {/* Type-specific action, rendered by reusable component */}
             <div className="mb-8">
               <DiscountActionRenderer discount={discount} userId={userId} />
             </div>

@@ -1,9 +1,4 @@
-/**
- * Discounts Service — API-first with localStorage fallback
- * Maps to: discounts entity + promo_code_interactions
- * Types: PROMO_CODE (read-only), EXTERNAL_LINK (clickable), INSURANCE_FORM (form card), BANK_FORM (bank card)
- * Statuses: ACTIVE, EXPIRED, DISABLED
- */
+// Discounts Service, API-first with localStorage fallback Maps to
 import api from "../api/axios";
 import * as db from "../data/db";
 
@@ -98,9 +93,7 @@ export async function addReview({ discount_id, user_id, rating, comment }) {
   }
 }
 
-// ── Interaction tracking — triggered from UI events ──────
-// Maps to: promo_code_interactions table
-// Fields: user_id, discount_id, branch_id (optional), promo_code, interaction_type (VIEW|COPY|CLICK), interacted_at
+// ── Interaction tracking, triggered from UI events ────── // Maps to
 export async function recordInteraction({ user_id, discount_id, branch_id = null, promo_code = null, interaction_type, interacted_at }) {
   const payload = { user_id, discount_id, branch_id, promo_code, interaction_type, interacted_at };
   try {

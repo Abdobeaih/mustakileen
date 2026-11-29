@@ -1,24 +1,4 @@
-/**
- * interactionTracker — Standalone interaction tracking service
- * Maps to: promo_code_interactions table
- * Interaction types: VIEW, COPY, CLICK
- *
- * This is the single entry point for all UI interaction tracking.
- * DO NOT embed tracking logic inside UI components — always delegate here.
- *
- * All functions are async, non-blocking, fire-and-forget.
- * Requires a userId to be passed explicitly (caller extracts from auth context).
- *
- * Usage:
- *   import interactionTracker from '../../services/interactionTracker'
- *   interactionTracker.trackView(userId, discountId)
- *   interactionTracker.trackCopy(userId, discountId, promoCode)
- *   interactionTracker.trackClick(userId, discountId, metadata)
- *
- * For list viewport tracking, use createViewObserver:
- *   const observer = interactionTracker.createViewObserver(userId, onView)
- *   observer.observe(element)
- */
+// interactionTracker, Standalone interaction tracking service Maps to
 import { recordInteraction } from "./discountsService";
 
 const SESSION_KEY = "it_viewed"; // sessionStorage key for VIEW dedup
@@ -36,14 +16,11 @@ function persistViewedSet(set) {
   try {
     sessionStorage.setItem(SESSION_KEY, JSON.stringify([...set]));
   } catch {
-    // storage full or unavailable — degrade silently
+    // storage full or unavailable, degrade silently
   }
 }
 
-/**
- * Track a VIEW event (deduplicated per session).
- * Returns true if tracked, false if duplicate.
- */
+// Track a VIEW event (deduplicated per session)
 async function trackView(userId, discountId) {
   if (!userId || !discountId) return false;
   const viewed = getViewedSet();
@@ -60,9 +37,7 @@ async function trackView(userId, discountId) {
   return true;
 }
 
-/**
- * Track a COPY event (promo code copied to clipboard).
- */
+// Track a COPY event (promo code copied to clipboard)
 async function trackCopy(userId, discountId, promoCode) {
   if (!userId || !discountId) return;
   recordInteraction({
@@ -74,10 +49,7 @@ async function trackCopy(userId, discountId, promoCode) {
   }).catch(() => {});
 }
 
-/**
- * Track a CLICK event (external link click, form redirect, etc).
- * Accepts optional metadata for extra context.
- */
+// Track a CLICK event (external link click, form redirect, etc)
 async function trackClick(userId, discountId, metadata = {}) {
   if (!userId || !discountId) return;
   recordInteraction({
@@ -89,19 +61,7 @@ async function trackClick(userId, discountId, metadata = {}) {
   }).catch(() => {});
 }
 
-/**
- * Create an IntersectionObserver for viewport-based VIEW tracking.
- * Each observed element tracks once when it becomes 30% visible.
- *
- * Usage:
- *   useEffect(() => {
- *     const obs = interactionTracker.createViewObserver(userId, discountId =>
- *       console.log('viewed', discountId)
- *     );
- *     if (ref.current) obs.observe(ref.current);
- *     return () => obs.disconnect();
- *   }, [userId]);
- */
+// Create an IntersectionObserver for viewport-based VIEW tracking
 function createViewObserver(userId, onView) {
   if (typeof IntersectionObserver === "undefined") return null;
 

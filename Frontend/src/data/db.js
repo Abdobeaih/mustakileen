@@ -1,12 +1,4 @@
-/**
- * Core data layer — localStorage-backed store matching the ERD.
- * Entities: USERS, COMPANIES, DISCOUNTS, CARDS, INSTALLMENTS, ADMIN
- * Relationships:
- *   USERS   ──→ DISCOUNTS   (scans / usage tracking)
- *   USERS   ──→ CARDS       (has one)
- *   USERS   ──→ INSTALLMENTS (has many)
- *   COMPANIES ──→ DISCOUNTS  (submits)
- */
+// Core data layer, localStorage-backed store matching the ERD
 
 const STORAGE_KEY = 'mustakleen_db'
 const DB_VERSION = 2 // increment when seed schema changes
@@ -437,8 +429,7 @@ function seedData() {
     ],
     admins: [
     ],
-    // Track which discounts each user has scanned (many-to-many via USERS scans)
-    // Each scan now includes invoice/pricing details for the detailed view
+    // Track which discounts each user has scanned
     user_scans: [
       { user_id: 'FL-2026-0001', discount_id: 1, scanned_at: '2026-03-10T14:30:00.000Z', invoice_id: 'INV-2026-00001', product: 'أدوية ضغط وسكر', original_price: 450, discount_percent: '30%', discount_value: 135, final_price: 315 },
       { user_id: 'FL-2026-0001', discount_id: 3, scanned_at: '2026-03-15T10:00:00.000Z', invoice_id: 'INV-2026-00002', product: 'اشتراك شهري جيم', original_price: 800, discount_percent: '40%', discount_value: 320, final_price: 480 },
@@ -1096,14 +1087,11 @@ function load() {
     if (raw) {
       cache = JSON.parse(raw)
       const fresh = seedData()
-      // ── Migrations ────────────────────────────────────
-      // 1) Add any completely missing top-level keys from seed
+      // ── Migrations ──────────────────────────────────── // 1) Add any completely missing
       for (const key of Object.keys(fresh)) {
         if (!(key in cache)) cache[key] = fresh[key]
       }
-      // 2) Always refresh seed-critical entities (system data,
-      //    not user-generated) so that schema changes in seed
-      //    are applied to existing localStorage data
+      // 2) Always refresh seed-critical entities (system data
       const SEED_OVERWRITE_KEYS = ['admins']
       for (const key of SEED_OVERWRITE_KEYS) {
         cache[key] = fresh[key]

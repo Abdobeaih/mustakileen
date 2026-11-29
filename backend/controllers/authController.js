@@ -27,7 +27,7 @@ function generateOtpCode() {
   return String(Math.floor(100000 + Math.random() * 900000))
 }
 
-/** Create and persist an OTP document (code is auto‑hashed by the model pre‑save hook). */
+// Create and persist an OTP document (code is auto‑hashed by the model pre‑save hook)
 async function createOtp(email, role, code) {
   const expiresAt = new Date(Date.now() + 10 * 60 * 1000) // 10 min
   return Otp.create({ email, role, code, expiresAt })
@@ -174,7 +174,7 @@ const forgotPassword = async (req, res, next) => {
     const code = generateOtpCode()
     await createOtp(email, role, code)
 
-    // Send real email — no console.log fallback
+    // Send real email, no console.log fallback
     const name = await findUserName(email, role)
     const emailResult = await sendForgotPasswordOtp(name, email, code)
 

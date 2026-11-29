@@ -1,7 +1,4 @@
-/**
- * Companies Service — API-first with localStorage fallback
- * Maps to: partner_companies, company_branches, company_admins
- */
+// Companies Service, API-first with localStorage fallback Maps to: partner_companies
 import api from "../api/axios";
 import * as db from "../data/db";
 

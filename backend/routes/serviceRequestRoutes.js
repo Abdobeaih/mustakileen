@@ -11,8 +11,7 @@ const {
 } = require('../controllers/serviceRequestController')
 const { protect, adminOnly } = require('../middleware/authMiddleware')
 
-// Optional auth: if a valid Bearer token is present, populate req.user;
-// if missing or invalid, proceed without auth (frontend sends locked body data).
+// Optional auth: if a valid Bearer token is present, populate req.user
 const optionalAuth = async (req, res, next) => {
   if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
     try {
@@ -24,7 +23,7 @@ const optionalAuth = async (req, res, next) => {
         req.entityType = 'user'
       }
     } catch (_) {
-      // Token invalid or user gone — ignore, use body data
+      // Token invalid or user gone, ignore, use body data
     }
   }
   next()

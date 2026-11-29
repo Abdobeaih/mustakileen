@@ -44,7 +44,7 @@ export function AuthProvider({ children }) {
         const c = findCompanyById(session.id)
         if (c) setCompany(c)
       } else if (session.type === USER_ROLES.ADMIN && session.token && session.admin) {
-        // Admin session comes from the backend. Restore it, then confirm the token is still valid.
+        // Admin session comes from the backend
         setAdmin(session.admin)
         api.get('/auth/me', { headers: { Authorization: `Bearer ${session.token}` }, timeout: 90000 })
           .catch((err) => {
@@ -77,7 +77,7 @@ export function AuthProvider({ children }) {
       saveSession({ type: USER_ROLES.COMPANY, id: c.id })
       return { success: true, company: c, role: 'company' }
     }
-    // Admin: checked by the backend. Skip it for emails that belong to a local user or company.
+    // Admin: checked by the backend
     if (findUserByEmail(email) || findCompanyByEmail(email)) {
       return { error: 'invalid_credentials' }
     }
@@ -137,9 +137,7 @@ export function AuthProvider({ children }) {
   const [verifyingOtp, setVerifyingOtp] = useState(false)
   const [resettingPassword, setResettingPassword] = useState(false)
 
-  // ── forgotPassword ────────────────────────────────────────────
-  // 1. Check local db.js first (that's where user accounts actually live)
-  // 2. If found, call backend API to generate + email the OTP
+  // ── forgotPassword ──────────────────────────────────────────── // 1
   const forgotPassword = useCallback(async (email, role) => {
     // Local existence check
     let exists = false
@@ -173,9 +171,7 @@ export function AuthProvider({ children }) {
     }
   }, [])
 
-  // ── resetPassword ─────────────────────────────────────────────
-  // 1. Call backend to verify OTP and update MongoDB
-  // 2. ALSO update the local db.js so the change takes effect
+  // ── resetPassword ───────────────────────────────────────────── // 1
   const resetPassword = useCallback(async (email, newPassword, role) => {
     setResettingPassword(true)
     try {

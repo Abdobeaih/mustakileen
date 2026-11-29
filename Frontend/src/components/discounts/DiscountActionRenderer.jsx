@@ -1,20 +1,4 @@
-/**
- * DiscountActionRenderer — Renders type-specific discount action UI
- * 
- * Handles 4 types:
- * - PROMO_CODE: Copy-to-clipboard button with code display
- * - EXTERNAL_LINK: External link redirect button
- * - INSURANCE_FORM: Info card redirecting to services
- * - BANK_FORM: BankCard display + submit button
- *
- * Integrates with interactionTracker for COPY/CLICK events.
- * Can be used in DiscountDetail, card modals, or any discount display.
- *
- * Usage:
- *   <DiscountActionRenderer discount={discount} userId={userId} />
- *
- * Events are automatically tracked. Pass onAction callback for UI side-effects.
- */
+// DiscountActionRenderer, Renders type-specific discount action UI Handles 4 types
 import { useState } from "react";
 import { Copy, ExternalLink, ShieldCheck, Banknote } from "lucide-react";
 import { useNavigate } from "react-router-dom";

@@ -1,20 +1,4 @@
-/**
- * useInteractionTracker — Silent UI tracking hook
- * Maps to: promo_code_interactions table
- * Interaction types: VIEW, COPY, CLICK
- *
- * Automatically includes user_id from AuthContext.
- * All functions are async, non-blocking, fire-and-forget.
- *
- * Usage:
- *   const { trackView, trackCopy, trackClick } = useInteractionTracker()
- *   trackView(discountId)
- *   trackCopy(discountId, promoCode)
- *   trackClick(discountId, { some: 'metadata' })
- *
- * For list views (cards visible on screen), use viewRef:
- *   <div ref={viewRef(discountId)} />
- */
+// useInteractionTracker, Silent UI tracking hook Maps to
 import { useCallback, useRef, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
 import { recordInteraction } from "../services/discountsService";
@@ -37,7 +21,7 @@ export default function useInteractionTracker() {
         promo_code: promoCode,
         ...metadata,
         interacted_at: new Date().toISOString(),
-      }).catch(() => {}); // silent fail — never affects UX
+      }).catch(() => {}); // silent fail, never affects UX
     },
     [userId]
   );

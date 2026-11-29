@@ -8,11 +8,7 @@ const planIcons = {
   elite: Crown,
 }
 
-/**
- * Memoized PlanCard component
- * Prevents unnecessary re-renders when parent re-renders but props haven't changed
- * This is important when modal state changes (payment modal, service modal) but plan data is the same
- */
+// Memoized PlanCard component Prevents unnecessary re-renders when parent re-renders
 const PlanCard = memo(function PlanCard({
   plan,
   index,

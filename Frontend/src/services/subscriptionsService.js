@@ -1,7 +1,4 @@
-/**
- * Subscriptions Service — API-first with localStorage fallback
- * Performance: in-memory + sessionStorage cache, in-flight dedup, fast local reads
- */
+// Subscriptions Service, API-first with localStorage fallback Performance
 import api from "../api/axios";
 import * as db from "../data/db";
 
@@ -48,7 +45,7 @@ function hydratePlansCacheFromStorage() {
   return null;
 }
 
-/** Sync read — used for instant render (stale-while-revalidate). */
+// Sync read, used for instant render (stale-while-revalidate)
 export function peekPlansWithFeaturesCache() {
   return plansWithFeaturesCache || hydratePlansCacheFromStorage();
 }
@@ -69,7 +66,7 @@ export function prefetchPlansWithFeatures() {
   return getPlansWithFeatures();
 }
 
-/** Synchronous local DB read — instant fallback when API is slow/offline. */
+// Synchronous local DB read, instant fallback when API is slow/offline
 function buildPlansFromLocalDb() {
   const plans = db.getActivePlans();
   return plans.map((plan) => ({
@@ -150,9 +147,7 @@ export async function deletePlan(id) {
   }
 }
 
-/**
- * Single API call with layered cache + in-flight deduplication.
- */
+// Single API call with layered cache + in-flight deduplication
 export async function getPlansWithFeatures({ forceRefresh = false } = {}) {
   if (!forceRefresh) {
     const cached = peekPlansWithFeaturesCache();
@@ -198,7 +193,7 @@ export async function setPlanFeatures(planId, featureIds) {
 }
 
 // ── USER SUBSCRIPTIONS ───────────────────────────────────
-/** Instant local read — no network wait (packages page). */
+// Instant local read, no network wait (packages page)
 export function getLocalSubscription(userId) {
   if (!userId) return null;
   return db.getUserSubscription(userId) || null;

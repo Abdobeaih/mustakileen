@@ -3,7 +3,7 @@ const router = express.Router()
 const Restaurant = require('../models/Restaurant')
 const EntertainmentVenue = require('../models/EntertainmentVenue')
 
-// Public lists shown on the service pages. Optional filters: ?governorate=...&category=...
+// Public lists shown on the service pages
 const listOf = (Model, allowed) => async (req, res, next) => {
   try {
     const filter = {}

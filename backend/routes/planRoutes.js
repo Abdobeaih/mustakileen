@@ -3,7 +3,7 @@ const router = express.Router()
 const { getPlans, getPlan, createPlan, updatePlan, deletePlan, getPlanFeatures, setPlanFeatures, getPlansWithFeatures } = require('../controllers/planController')
 const { protect, adminOnly } = require('../middleware/authMiddleware')
 
-// Public read routes — pricing & packages pages must load without auth
+// Public read routes, pricing & packages pages must load without auth
 router.get('/with-features', getPlansWithFeatures)
 router.get('/', getPlans)
 router.get('/:id/features', getPlanFeatures)

@@ -1272,10 +1272,7 @@ const translations = {
   },
 }
 
-// ── DATA TRANSLATIONS ────────────────────────────────────────────
-// Maps Arabic dynamic-data values → English for Banks, Centers, Discounts, etc.
-// Used by td() in LanguageContext. When lang='en', looks up the English value.
-// When lang='ar', returns the original Arabic value (no lookup needed).
+// ── DATA TRANSLATIONS ──────────────────────────────────────────── // Maps Arabic
 translations.dataTranslations = {
 
   // ── Restaurant cuisines ───────────────────────────────────────

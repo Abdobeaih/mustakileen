@@ -126,7 +126,7 @@ export default function EditDiscount() {
       category: form.category,
       discount_percent: form.discount_percent,
       discount_type: form.discount_type,
-      // promo_code is read-only — preserve original
+      // promo_code is read-only, preserve original
       promo_code: discount.promo_code,
       start_date: form.start_date ? new Date(form.start_date).toISOString() : null,
       end_date: form.end_date ? new Date(form.end_date).toISOString() : null,
@@ -211,7 +211,7 @@ export default function EditDiscount() {
                 </div>
               </div>
 
-              {/* Promo code — read-only display */}
+              {/* Promo code, read-only display */}
               {discount.discount_type === 'PROMO_CODE' && discount.promo_code && (
                 <div className="mb-6">
                   <label className="block text-dark font-semibold mb-2 text-sm">كود الخصم (للقراءة فقط)</label>

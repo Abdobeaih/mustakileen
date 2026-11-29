@@ -1,7 +1,4 @@
-/**
- * Cache control and ETag middleware for API responses.
- * Reduces bandwidth and improves repeat-visit performance.
- */
+// Cache control and ETag middleware for API responses
 
 // Cache-control for API responses (short TTL for dynamic data)
 function cacheControl(maxAgeSeconds = 300) {

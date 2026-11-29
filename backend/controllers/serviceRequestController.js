@@ -2,9 +2,7 @@ const ServiceRequest = require('../models/ServiceRequest')
 
 const createServiceRequest = async (req, res, next) => {
   try {
-    // Prefer authenticated user data (req.user) over body data — the frontend
-    // locks these fields to the user's account data, but the server-side source
-    // of truth is the authenticated user record when available.
+    // Prefer authenticated user data (req.user) over body data
     const name = req.user?.name || req.body.name
     const phone = req.user?.phone || req.body.phone
     const email = req.user?.email || req.body.email

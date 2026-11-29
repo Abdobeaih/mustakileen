@@ -15,7 +15,7 @@ import { getRestaurants } from '../../services/venuesService'
 import { PLAN_IDS } from '../../types/subscription'
 
 
-/* ── Marquee component — scrolls all items through, then restarts from beginning ── */
+// ── Marquee component, scrolls all items through, then restarts from beginning ──
 function Marquee({ children }) {
   return (
     <div className="relative overflow-hidden w-full">

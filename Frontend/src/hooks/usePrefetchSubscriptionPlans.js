@@ -1,7 +1,4 @@
-/**
- * Prefetch the Packages page bundle and plans API data on hover.
- * Reduces perceived latency when the user navigates to /subscriptions/plans or /pricing.
- */
+// Prefetch the Packages page bundle and plans API data on hover
 import { useCallback } from 'react'
 import { prefetchPlansWithFeatures } from '../services/subscriptionsService'
 

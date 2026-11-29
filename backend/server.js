@@ -33,7 +33,7 @@ connectDB()
 
 const app = express()
 
-// Behind a hosting proxy (Render): trust the first proxy so rate limiting sees the real client IP
+// Behind a hosting proxy (Render): trust the first proxy so rate limiting sees the real
 app.set('trust proxy', 1)
 
 // Security headers
@@ -42,8 +42,7 @@ app.use(helmet())
 // Compression (gzip/brotli)
 app.use(compression())
 
-// CORS
-// CORS_ORIGIN may hold several origins separated by commas
+// CORS // CORS_ORIGIN may hold several origins separated by commas
 const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:3000')
   .split(',')
   .map((o) => o.trim())
@@ -84,7 +83,7 @@ if (process.env.NODE_ENV === 'production') {
 app.use(express.json({ limit: '100kb' }))
 app.use(express.urlencoded({ extended: true, limit: '100kb' }))
 
-// Make sure the database is connected before an API request runs (retries after a failed start-up)
+// Make sure the database is connected before an API request runs
 app.use('/api', (req, res, next) => { connectDB().then(() => next(), () => next()) })
 
 // Routes
@@ -115,7 +114,7 @@ app.get('/api/health', (req, res) => {
 app.use(notFound)
 app.use(errorHandler)
 
-// On Vercel the platform runs the exported app as a serverless function, so we only listen elsewhere
+// On Vercel the platform runs the exported app as a serverless function
 if (!process.env.VERCEL) {
   const PORT = process.env.PORT || 5000
   app.listen(PORT, () => {

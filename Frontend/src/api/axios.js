@@ -21,7 +21,7 @@ const api = axios.create({
   },
 });
 
-// Attach the logged-in user's token to every request (unless the caller set its own).
+// Attach the logged-in user's token to every request (unless the caller set its own)
 api.interceptors.request.use((config) => {
   const token = getToken();
   if (token && !config.headers.Authorization) {

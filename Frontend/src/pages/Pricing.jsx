@@ -23,7 +23,7 @@ export default function Pricing() {
     setPlans(resolveInitialPlans(t, ta, lang))
   }, [t, ta, lang])
 
-  // Refresh from API in background — never block the UI with a skeleton
+  // Refresh from API in background, never block the UI with a skeleton
   useEffect(() => {
     let cancelled = false
 

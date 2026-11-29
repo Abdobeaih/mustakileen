@@ -27,7 +27,7 @@ const createCompany = async (req, res, next) => {
   } catch (error) { next(error) }
 }
 
-// Only an admin, or the company itself, may change a company. The password is never changed here.
+// Only an admin, or the company itself, may change a company
 const updateCompany = async (req, res, next) => {
   try {
     const isOwner = req.entityType === 'company' && String(req.entityId) === String(req.params.id)

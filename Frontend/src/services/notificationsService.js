@@ -1,8 +1,4 @@
-/**
- * Notifications Service — API-first with db.js fallback
- * Types: INFO, SUCCESS, WARNING, ALERT
- * ERD: user_id, title, body, type, link, is_read, created_at
- */
+// Notifications Service, API-first with db.js fallback Types: INFO, SUCCESS, WARNING
 import api from '../api/axios'
 import * as db from '../data/db'
 

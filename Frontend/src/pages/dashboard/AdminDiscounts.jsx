@@ -122,7 +122,7 @@ export default function AdminDiscounts() {
 
                         {/* Details grid */}
                         <div className="grid md:grid-cols-2 gap-x-8 gap-y-1.5 text-sm">
-                          {/* Left column — stats */}
+                          {/* Left column, stats */}
                           <div>
                             <div className="flex items-center gap-4 text-dark/60">
                               <span className="flex items-center gap-1"><Percent size={14} /> {d.discount_percent}</span>
@@ -143,7 +143,7 @@ export default function AdminDiscounts() {
                               )}
                             </div>
                           </div>
-                          {/* Right column — dates */}
+                          {/* Right column, dates */}
                           <div className="text-dark/50">
                             <div className="flex items-center gap-1">
                               <CalendarDays size={14} />

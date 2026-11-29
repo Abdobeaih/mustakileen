@@ -1,7 +1,4 @@
-/**
- * Venues Service: restaurants and entertainment venues from the backend,
- * with the local list as a fallback while the backend is unreachable.
- */
+// Venues Service: restaurants and entertainment venues from the backend
 import api from '../api/axios'
 
 const normalize = (item) => ({ ...item, id: item.legacy_id || item._id })

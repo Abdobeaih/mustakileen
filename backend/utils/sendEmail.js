@@ -108,7 +108,7 @@ function verificationEmailHtml(name, code, expiresInMinutes = 10) {
 
 // ── 2. Signup OTP ─────────────────────────────────────────────────
 function signupOtpHtml(name, code, expiresInMinutes = 10) {
-  // Same layout as verification — different intro text
+  // Same layout as verification, different intro text
   const body = `
     <p style="margin:0 0 8px;font-size:16px;color:${TEXT_DARK};font-weight:600;">
       مرحباً ${name}،
@@ -223,14 +223,7 @@ function plainTextOtp(code, purpose) {
 
 // ─── Public API ───────────────────────────────────────────────────
 
-/**
- * Send an email using NodeMailer (Gmail SMTP).
- * @param {string} to       - Recipient email
- * @param {string} subject  - Subject line
- * @param {string} text     - Plain-text fallback
- * @param {string} html     - HTML body
- * @returns {{success: boolean, messageId?: string, error?: string}}
- */
+// Send an email using NodeMailer (Gmail SMTP)
 const sendEmail = async (to, subject, text, html) => {
   const { EMAIL_USER } = process.env
 
@@ -252,9 +245,7 @@ const sendEmail = async (to, subject, text, html) => {
   }
 }
 
-/**
- * Send an email verification OTP.
- */
+// Send an email verification OTP
 const sendVerificationOtp = async (name, to, code) => {
   const subject = 'Freelancer360 – تأكيد البريد الإلكتروني'
   const text = plainTextOtp(code, 'تأكيد البريد الإلكتروني')
@@ -262,9 +253,7 @@ const sendVerificationOtp = async (name, to, code) => {
   return sendEmail(to, subject, text, html)
 }
 
-/**
- * Send a signup OTP to complete registration.
- */
+// Send a signup OTP to complete registration
 const sendSignupOtp = async (name, to, code) => {
   const subject = 'Freelancer360 – رمز التحقق للتسجيل'
   const text = plainTextOtp(code, 'رمز التحقق للتسجيل')
@@ -272,9 +261,7 @@ const sendSignupOtp = async (name, to, code) => {
   return sendEmail(to, subject, text, html)
 }
 
-/**
- * Send a forgot-password OTP.
- */
+// Send a forgot-password OTP
 const sendForgotPasswordOtp = async (name, to, code) => {
   const subject = 'Freelancer360 – إعادة تعيين كلمة المرور'
   const text = plainTextOtp(code, 'إعادة تعيين كلمة المرور')
@@ -282,9 +269,7 @@ const sendForgotPasswordOtp = async (name, to, code) => {
   return sendEmail(to, subject, text, html)
 }
 
-/**
- * Send a password-reset confirmation email.
- */
+// Send a password-reset confirmation email
 const sendPasswordResetConfirmation = async (name, to) => {
   const subject = 'Freelancer360 – تم إعادة تعيين كلمة المرور'
   const text = 'تم إعادة تعيين كلمة المرور الخاصة بك في Freelancer360 بنجاح.'
@@ -292,9 +277,7 @@ const sendPasswordResetConfirmation = async (name, to) => {
   return sendEmail(to, subject, text, html)
 }
 
-/**
- * Send a welcome email after successful registration.
- */
+// Send a welcome email after successful registration
 const sendWelcomeEmail = async (name, to) => {
   const subject = 'مرحباً بك في Freelancer360 🎉'
   const text = `مرحباً ${name}، تم تفعيل حسابك في Freelancer360 بنجاح!`

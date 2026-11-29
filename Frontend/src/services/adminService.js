@@ -1,7 +1,4 @@
-/**
- * Admin Service — API-first with localStorage fallback
- * Maps to: admin, users, companies, discounts + audit_logs
- */
+// Admin Service, API-first with localStorage fallback Maps to: admin, users, companies
 import api from "../api/axios";
 import * as db from "../data/db";
 

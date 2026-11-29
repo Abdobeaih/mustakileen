@@ -1,13 +1,9 @@
-/**
- * Reviews Service — API-first with db.js fallback
- * target_type: COMPANY | DISCOUNT
- * Uses db.js social_reviews collection for generic target_type/target_id reviews
- */
+// Reviews Service, API-first with db.js fallback target_type
 
 import api from "../api/axios"
 import { getTargetReviews, addSocialReview, deleteSocialReview } from "../data/db"
 
-// ── Reviews (generic — COMPANY / DISCOUNT) ─────────────────
+// ── Reviews (generic, COMPANY / DISCOUNT) ─────────────────
 
 export async function getReviews(targetType, targetId) {
   try {

@@ -1,4 +1,4 @@
-// Text content moved to translations.js — this file now only holds structural/numeric data
+// Text content moved to translations.js
 export const servicesData = {
   'medical': {
     id: 'medical',

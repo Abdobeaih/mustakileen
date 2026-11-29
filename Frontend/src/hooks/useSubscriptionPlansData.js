@@ -63,10 +63,7 @@ function readCachedPlans() {
   return cached?.length ? normalizeSubscriptionPlans(cached) : null
 }
 
-/**
- * Stale-while-revalidate loader for /subscriptions/plans.
- * Shows cached plans + local subscription instantly, refreshes in background.
- */
+// Stale-while-revalidate loader for /subscriptions/plans
 export function useSubscriptionPlansData(userId) {
   const [plans, setPlans] = useState(() => readCachedPlans() || FALLBACK_PLANS)
   const [currentPlanId, setCurrentPlanId] = useState(() => {

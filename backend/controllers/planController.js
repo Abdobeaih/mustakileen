@@ -62,10 +62,7 @@ const setPlanFeatures = async (req, res, next) => {
   } catch (error) { next(error) }
 }
 
-/**
- * Get all active plans with their features pre-populated.
- * Single aggregation pipeline — one DB round-trip instead of two.
- */
+// Get all active plans with their features pre-populated
 const getPlansWithFeatures = async (req, res, next) => {
   try {
     const plans = await SubscriptionPlan.aggregate([

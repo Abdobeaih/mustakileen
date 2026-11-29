@@ -1,4 +1,4 @@
-/** Shared helpers — keep every pricing-card field when merging API + translation data */
+// Shared helpers, keep every pricing-card field when merging API + translation data
 
 const STATIC_PLAN_IDS = ['free', 'premium', 'elite']
 
@@ -82,11 +82,7 @@ function resolveDescription(plan, staticPlan, t, lang) {
   return staticPlan?.description || ''
 }
 
-/**
- * Merge API/local plan with static translation card data.
- * Static fields are the base; API fields override when present.
- * Features are combined so nothing from either source is dropped.
- */
+// Merge API/local plan with static translation card data
 export function enrichPricingPlan(plan, staticPlan, t, lang) {
   const id = String(plan.id || plan._id || staticPlan?.id || '')
   const staticFeatures = staticPlan?.features || []

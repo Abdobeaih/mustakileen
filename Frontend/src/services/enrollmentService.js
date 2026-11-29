@@ -1,13 +1,8 @@
-/**
- * Enrollment Service — API-first with local db fallback
- * Maps to: /api/medical-centers, /api/banks, /api/enrollments
- */
+// Enrollment Service, API-first with local db fallback Maps to: /api/medical-centers
 import api from "../api/axios";
 import * as db from "../data/db";
 
-/**
- * Normalize a record from API response (MongoDB _id → id, etc.)
- */
+// Normalize a record from API response (MongoDB _id → id, etc.)
 function normalizeRecord(record) {
   if (!record) return record;
   const normalized = { ...record };
@@ -22,9 +17,7 @@ function normalizeArray(arr) {
   return arr.map(normalizeRecord);
 }
 
-/**
- * Fetch all medical centers from API, fallback to local db
- */
+// Fetch all medical centers from API, fallback to local db
 export async function getMedicalCenters() {
   try {
     const res = await api.get("/medical-centers");
@@ -35,9 +28,7 @@ export async function getMedicalCenters() {
   }
 }
 
-/**
- * Fetch medical centers filtered by governorate
- */
+// Fetch medical centers filtered by governorate
 export async function getMedicalCentersByGovernorate(governorate) {
   try {
     const res = await api.get("/medical-centers", {
@@ -50,9 +41,7 @@ export async function getMedicalCentersByGovernorate(governorate) {
   }
 }
 
-/**
- * Fetch all banks from API, fallback to local db
- */
+// Fetch all banks from API, fallback to local db
 export async function getBanks() {
   try {
     const res = await api.get("/banks");
@@ -63,9 +52,7 @@ export async function getBanks() {
   }
 }
 
-/**
- * Fetch banks filtered by governorate
- */
+// Fetch banks filtered by governorate
 export async function getBanksByGovernorate(governorate) {
   try {
     const res = await api.get("/banks", {
@@ -78,9 +65,7 @@ export async function getBanksByGovernorate(governorate) {
   }
 }
 
-/**
- * Enroll user in a service (medical / financial / combined)
- */
+// Enroll user in a service (medical / financial / combined)
 export async function enrollUserInService(userId, { service_type, center_id, bank_id }) {
   try {
     const res = await api.post("/enrollments", {
@@ -94,9 +79,7 @@ export async function enrollUserInService(userId, { service_type, center_id, ban
   }
 }
 
-/**
- * Get enrollments for the current user
- */
+// Get enrollments for the current user
 export async function getUserEnrollments(userId) {
   try {
     const res = await api.get("/enrollments/my");
@@ -107,9 +90,7 @@ export async function getUserEnrollments(userId) {
   }
 }
 
-/**
- * Confirm an enrollment subscription
- */
+// Confirm an enrollment subscription
 export async function confirmEnrollmentSubscription(
   enrollmentId,
   { name, dob, phone, dataUseAgree, termsAgree }

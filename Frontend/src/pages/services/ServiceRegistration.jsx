@@ -43,7 +43,7 @@ export default function ServiceRegistration() {
 
   const validate = () => {
     const errs = {}
-    // Name, phone, email are pre-filled from user account — validate silently
+    // Name, phone, email are pre-filled from user account, validate silently
     if (!(user?.name || form.name.trim())) {
       errs._general = lang === 'ar' ? 'بيانات الحساب غير مكتملة. الرجاء تسجيل الدخول أولاً.' : 'Account data incomplete. Please log in first.'
     }

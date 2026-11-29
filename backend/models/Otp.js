@@ -44,8 +44,7 @@ otpSchema.methods.compareCode = async function (plainCode) {
   return bcrypt.compare(plainCode, this.code)
 }
 
-// ── Indexes ───────────────────────────────────────────────────────
-// TTL: auto-delete expired documents
+// ── Indexes ─────────────────────────────────────────────────────── // TTL
 otpSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 })
 // Fast lookup for verification
 otpSchema.index({ email: 1, role: 1 })

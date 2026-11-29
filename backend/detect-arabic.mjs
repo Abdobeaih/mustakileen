@@ -1,9 +1,4 @@
-/**
- * Arabic Hardcoded Text Detector
- * Scans src/ for Arabic text outside translations.js and reports remaining i18n gaps
- *
- * Usage: node scripts/detect-arabic.mjs
- */
+// Arabic Hardcoded Text Detector Scans src/ for Arabic text outside translations.js and
 
 import { readFileSync, existsSync } from 'fs'
 import { join, relative } from 'path'
@@ -11,8 +6,7 @@ import { globSync } from 'glob'
 
 const SRC = new URL('../src', import.meta.url).pathname
 
-// Arabic Unicode range: \u0600-\u06FF (basic), \u0750-\u077F (supplement), \u08A0-\u08FF (extended)
-// Also includes common Arabic punctuation and numerals
+// Arabic Unicode range: \u0600-\u06FF (basic), \u0750-\u077F (supplement)
 const ARABIC_REGEX = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]{3,}/g
 
 const IGNORE = new Set([
@@ -20,18 +14,18 @@ const IGNORE = new Set([
   'translations.ts',
 ])
 
-// Allowlisted patterns — Arabic that's acceptable in certain contexts
+// Allowlisted patterns, Arabic that's acceptable in certain contexts
 function isAllowlisted(file, lineText) {
   const filePath = file.replace(/\\/g, '/')
 
-  // Brand name "مستقلين" — intentional brand text
+  // Brand name "مستقلين", intentional brand text
   if (lineText.includes('مستقلين')) return true
 
-  // Toggle text "English" / "العربية" — already dynamic
+  // Toggle text "English" / "العربية", already dynamic
   if (lineText.includes('English') && lineText.includes('العربية')) return true
   if (lineText.includes('العربية')) return true
 
-  // Login demo credentials — developer notes
+  // Login demo credentials, developer notes
   if (filePath.endsWith('Login.jsx') && (
     lineText.includes('مستخدم:') ||
     lineText.includes('شركة:') ||

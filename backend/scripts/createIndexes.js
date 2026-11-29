@@ -1,8 +1,4 @@
-/**
- * Database Index Creation Script
- * Run once to create indexes that significantly improve query performance
- * Usage: node scripts/createIndexes.js
- */
+// Database Index Creation Script Run once to create indexes that significantly improve
 
 require('dotenv').config()
 const mongoose = require('mongoose')
