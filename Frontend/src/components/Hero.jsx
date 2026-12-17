@@ -55,16 +55,22 @@ const Hero = memo(function Hero() {
           >
             <div className="relative">
               <picture>
-              <source srcSet="/hero.jpg" type="image/jpeg" />
-              <img 
-                src="/hero.jpg" 
-                alt={t('hero', 'altText') || 'Freelancer Team'} 
-                width="800" height="500"
-                fetchpriority="high"
-                decoding="async"
-                className="rounded-3xl shadow-2xl w-full object-cover h-[500px] border border-gold/20"
-              />
-            </picture>
+                <source
+                  type="image/webp"
+                  srcSet="/hero-800.webp 800w, /hero.webp 1264w"
+                  sizes="(max-width: 768px) 100vw, 800px"
+                />
+                <img
+                  src="/hero.jpg"
+                  srcSet="/hero-800.jpg 800w, /hero.jpg 1264w"
+                  sizes="(max-width: 768px) 100vw, 800px"
+                  alt={t('hero', 'altText') || 'Freelancer Team'}
+                  width="800" height="500"
+                  fetchpriority="high"
+                  decoding="async"
+                  className="rounded-3xl shadow-2xl w-full object-cover h-[500px] border border-gold/20"
+                />
+              </picture>
               <motion.div 
                 className="absolute -bottom-6 -left-6 bg-dark p-4 rounded-2xl shadow-xl border border-gold/30"
                 animate={{ y: [0, -10, 0] }}

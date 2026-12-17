@@ -28,9 +28,13 @@ export default function ServiceCard({ service, index }) {
     >
       <div className="flex-1 w-full">
         <div className="relative h-80 rounded-3xl overflow-hidden shadow-2xl border border-gold/20 group">
-          <img 
-            src={service.image} 
-            alt={t(section, 'heading')} 
+          <img
+            src={service.image.replace('w=1200', 'w=600')}
+            srcSet={service.image.replace('w=1200', 'w=600') + ' 600w, ' + service.image + ' 1200w'}
+            sizes="(max-width: 768px) 100vw, 600px"
+            alt={t(section, 'heading')}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-dark/60 via-transparent to-transparent"></div>

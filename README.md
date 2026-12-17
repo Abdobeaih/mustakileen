@@ -2,7 +2,7 @@
 
 A full-stack, bilingual (English/Arabic) freelance-services platform shipped for a real client. This repository is a monorepo containing the front end, the REST API, and the project's design documentation.
 
-**Live:** https://frontend-project-ed-xrvo.vercel.app
+**Live:** https://mustakilen-web.vercel.app
 
 ## Repository layout
 
