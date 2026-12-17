@@ -14,6 +14,7 @@ export default {
         dark: '#041a21',
         darkLight: '#0a2e3a',
         gold: '#c19553',
+        goldDark: '#85622f',
         goldLight: '#e8d5b5',
         cream: '#f5f0e8',
       },

@@ -18,7 +18,7 @@ export default function Home() {
       <section id="services" className="py-24 bg-cream relative">
         <div className="container mx-auto px-6">
           <div className="text-center mb-20">
-            <span className="text-gold font-bold text-sm tracking-wider uppercase mb-2 block">{t('home', 'sectionLabel')}</span>
+            <span className="text-goldDark font-bold text-sm tracking-wider uppercase mb-2 block">{t('home', 'sectionLabel')}</span>
             <h2 className="text-4xl font-bold text-dark mb-4">{t('home', 'sectionTitle')}</h2>
             <div className="w-24 h-1 bg-gradient-to-r from-gold to-goldLight mx-auto rounded-full"></div>
           </div>
