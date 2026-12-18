@@ -37,7 +37,7 @@ const Navbar = memo(function Navbar() {
     <nav aria-label="Main navigation" className="fixed top-0 w-full z-50 bg-dark/95 backdrop-blur-xl shadow-lg py-3">
       <div className="container mx-auto px-6 flex justify-between items-center">
         <Link to="/" className="flex items-center">
-          <img src="/Freelancer360.png" alt="Freelancer 360" width="160" height="51" loading="eager" decoding="async" className="h-16 w-auto" />
+          <img src="/Freelancer360.webp" alt="Freelancer 360" width="160" height="51" loading="eager" decoding="async" className="h-16 w-auto" />
         </Link>
 
         <div className="hidden md:flex gap-8 items-center">
